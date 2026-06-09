@@ -1,0 +1,17 @@
+services:
+  - type: static
+    name: axigear-crm
+    env: static
+    buildCommand: pnpm install && pnpm run build:client
+    staticPublishPath: dist/spa
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+    routes:
+      - path: /api/*
+        destination: /api
+      - path: /*
+        destination: /index.html
